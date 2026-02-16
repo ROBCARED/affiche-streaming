@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abonnements Streaming Premium</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        :root {
+            --bg-color: #0a0a0a;
+            --netflix-red: #E50914;
+            --prime-blue: #00A8E1;
+            --text-color: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(229, 9, 20, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 168, 225, 0.15) 0%, transparent 40%);
+        }
+
+        .poster-container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative header glow */
+        .poster-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 45%,
+                rgba(255, 255, 255, 0.03) 50%,
+                transparent 55%
+            );
+            animation: shine 6s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0% { transform: translate(-30%, -30%) rotate(0deg); }
+            100% { transform: translate(30%, 30%) rotate(0deg); } /* Rotation removed for safer animation */
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.1;
+            background: linear-gradient(to right, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .netflix-card {
+            border-left: 4px solid var(--netflix-red);
+        }
+
+        .prime-card {
+            border-left: 4px solid var(--prime-blue);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .brand-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .netflix-icon {
+            background: rgba(229, 9, 20, 0.1);
+            color: var(--netflix-red);
+        }
+
+        .prime-icon {
+            background: rgba(0, 168, 225, 0.1);
+            color: var(--prime-blue);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        .features li i {
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        .netflix-features li i { color: var(--netflix-red); }
+        .prime-features li i { color: var(--prime-blue); }
+
+        .price-badge {
+            background: #fff;
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            margin-left: auto;
+        }
+
+        .contact-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .contact-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .contact-box i {
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #555;
+            margin-top: 20px;
+        }
+
+        /* Glitch effect for fun */
+        .glitch-text {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <header>
+            <h1>Streaming<br>Premium</h1>
+            <div class="subtitle">Accès Illimité • Sans Engagement</div>
+        </header>
+
+        <!-- Netflix Section -->
+        <div class="card netflix-card">
+            <div class="card-header">
+                <div class="brand-icon netflix-icon">N</div>
+                <div class="card-title">Netflix</div>
+                <div class="price-badge">PREMIUM</div>
+            </div>
+            <ul class="features netflix-features">
+                <li><i class="fas fa-check"></i>4K Ultra HD + HDR</li>
+                <li><i class="fas fa-check"></i>Sans publicité</li>
+                <li><i class="fas fa-check"></i>Téléchargement hors ligne</li>
+            </ul>
+        </div>
+
+        <!-- Prime Video Section -->
+        <div class="card prime-card">
+            <div class="card-header">
+                <div class="brand-icon prime-icon">P</div>
+                <div class="card-title">Prime Video</div>
+                <div class="price-badge">FULL</div>
+            </div>
+            <ul class="features prime-features">
+                <li><i class="fas fa-check"></i>Livraison Rapide Gratuite</li>
+                <li><i class="fas fa-check"></i>Amazon Originals Exclusifs</li>
+                <li><i class="fas fa-check"></i>Prime Gaming inclus</li>
+            </ul>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <div class="contact-title">Commandez maintenant</div>
+            
+            <a href="https://wa.me/22891095420" class="contact-box">
+                <i class="fab fa-whatsapp"></i>
+                +228 91 09 54 20
+            </a>
+            
+            <a href="https://wa.me/33776200635" class="contact-box">
+                <i class="fab fa-whatsapp"></i>
+                +33 7 76 20 00 35
+            </a>
+        </div>
+
+        <div class="footer-note">
+            Activation rapide • Support 24/7 • Garantie
+        </div>
+    </div>
+
+</body>
+</html>
