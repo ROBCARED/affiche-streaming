@@ -595,4 +595,78 @@
 		color: #555;
 		margin-top: 20px;
 	}
+
+	/* ===== MOBILE RESPONSIVE ===== */
+	@media (max-width: 768px) {
+		.offers-page {
+			padding-top: 70px;
+		}
+
+		.poster-container {
+			padding: 20px;
+			margin: 10px;
+			border-radius: 16px;
+		}
+
+		h1 {
+			font-size: 1.5rem;
+		}
+
+		.subtitle {
+			font-size: 0.85rem;
+		}
+
+		.card {
+			padding: 15px;
+		}
+
+		.brand-icon {
+			width: 35px;
+			height: 35px;
+			font-size: 1.2rem;
+			margin-right: 10px;
+		}
+
+		.card-title {
+			font-size: 1.1rem;
+		}
+
+		.price-tag {
+			font-size: 0.8rem;
+		}
+
+		.features li {
+			font-size: 0.85rem;
+		}
+
+		.select-btn {
+			padding: 10px;
+			font-size: 0.9rem;
+		}
+
+		.payment-option {
+			padding: 15px;
+		}
+
+		.payment-name {
+			font-size: 1rem;
+		}
+
+		.number-display {
+			padding: 12px;
+		}
+
+		.amount {
+			font-size: 1.3rem;
+		}
+
+		.recipient {
+			font-size: 0.95rem;
+		}
+
+		.confirm-btn {
+			padding: 12px;
+			font-size: 0.95rem;
+		}
+	}
 </style>

@@ -150,4 +150,38 @@
 		color: #555;
 		font-size: 0.8rem;
 	}
+
+	/* ===== MOBILE RESPONSIVE ===== */
+	@media (max-width: 768px) {
+		.navbar {
+			padding: 12px 15px;
+		}
+
+		.logo a {
+			font-size: 1.1rem;
+		}
+
+		.nav-links {
+			gap: 12px;
+		}
+
+		.nav-links a {
+			font-size: 0.75rem;
+		}
+
+		.cta-btn {
+			padding: 6px 12px;
+			font-size: 0.75rem !important;
+		}
+
+		.footer-links {
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 12px;
+		}
+
+		.footer-links a {
+			font-size: 0.8rem;
+		}
+	}
 </style>

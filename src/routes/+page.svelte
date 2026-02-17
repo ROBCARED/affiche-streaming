@@ -457,4 +457,105 @@
 		color: #ccc;
 		line-height: 1.6;
 	}
+
+	/* ===== MOBILE RESPONSIVE ===== */
+	@media (max-width: 768px) {
+		.hero {
+			height: 60vh;
+			padding-left: 20px;
+			padding-right: 20px;
+		}
+
+		.hero h1 {
+			font-size: 2rem;
+		}
+
+		.hero-desc {
+			font-size: 0.9rem;
+			margin-bottom: 15px;
+		}
+
+		.hero-buttons {
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.btn-primary,
+		.btn-secondary {
+			padding: 10px 20px;
+			font-size: 0.95rem;
+			justify-content: center;
+			width: 100%;
+		}
+
+		.hero-badge {
+			font-size: 0.7rem;
+		}
+
+		/* Content Rows */
+		.row-section {
+			padding: 15px 0 15px 15px;
+			margin-top: -20px;
+		}
+
+		.row-section h2 {
+			font-size: 1.2rem;
+		}
+
+		.row-container {
+			padding-right: 15px;
+			gap: 10px;
+		}
+
+		.movie-card {
+			min-width: 140px;
+			height: 210px;
+		}
+
+		.card-overlay {
+			opacity: 1; /* Always show on mobile (no hover) */
+			font-size: 0.8rem;
+		}
+
+		.movie-card:hover {
+			transform: none; /* Disable zoom on mobile */
+		}
+
+		/* Testimonials */
+		.testimonials-section {
+			padding: 30px 15px;
+		}
+
+		.testimonials-section h2 {
+			font-size: 1.4rem;
+		}
+
+		.testimonials-grid {
+			grid-template-columns: 1fr;
+			gap: 15px;
+		}
+
+		/* FAQ */
+		.faq-section {
+			padding: 30px 15px;
+		}
+
+		.faq-section h2 {
+			font-size: 1.4rem;
+			margin-bottom: 20px;
+		}
+
+		.faq-grid {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+
+		.faq-item h3 {
+			font-size: 1rem;
+		}
+
+		.faq-item p {
+			font-size: 0.9rem;
+		}
+	}
 </style>

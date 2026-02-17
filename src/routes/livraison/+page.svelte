@@ -523,4 +523,76 @@
 		font-size: 2rem;
 		margin-bottom: 10px;
 	}
+
+	/* ===== MOBILE RESPONSIVE ===== */
+	@media (max-width: 768px) {
+		.delivery-container {
+			padding: 15px;
+		}
+
+		.pending-card,
+		.success-card {
+			padding: 25px 20px;
+			border-radius: 16px;
+		}
+
+		h1 {
+			font-size: 1.5rem;
+		}
+
+		.spinner {
+			font-size: 2rem;
+		}
+
+		.subtitle {
+			font-size: 0.9rem;
+		}
+
+		.info {
+			font-size: 0.85rem;
+		}
+
+		.credentials-box {
+			padding: 15px;
+		}
+
+		.value {
+			font-size: 0.95rem;
+			word-break: break-all;
+		}
+
+		.label {
+			font-size: 0.75rem;
+		}
+
+		.instructions {
+			padding: 15px;
+		}
+
+		.instructions h3 {
+			font-size: 1rem;
+		}
+
+		.instructions ol {
+			font-size: 0.9rem;
+		}
+
+		.whatsapp-notify-btn {
+			padding: 10px 20px;
+			font-size: 0.9rem;
+		}
+
+		.stars-input {
+			font-size: 1.8rem;
+			gap: 8px;
+		}
+
+		.review-section {
+			padding: 15px;
+		}
+
+		.review-section h3 {
+			font-size: 1rem;
+		}
+	}
 </style>
