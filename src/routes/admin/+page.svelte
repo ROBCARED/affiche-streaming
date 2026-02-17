@@ -272,4 +272,93 @@
 	.login-card button:hover {
 		background: #b20710;
 	}
+
+	/* ===== MOBILE RESPONSIVE ===== */
+	@media (max-width: 768px) {
+		.admin-container {
+			padding: 80px 12px 20px 12px;
+		}
+
+		header {
+			flex-direction: column;
+			gap: 10px;
+			text-align: center;
+			margin-bottom: 20px;
+			padding-bottom: 15px;
+		}
+
+		header h1 {
+			font-size: 1.3rem;
+		}
+
+		.order-card {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 12px;
+			padding: 15px;
+		}
+
+		.order-info {
+			flex-wrap: wrap;
+			gap: 8px;
+			width: 100%;
+		}
+
+		.order-id {
+			font-size: 0.75rem;
+			width: 100%;
+		}
+
+		.order-plan {
+			font-size: 1rem;
+		}
+
+		.order-payment {
+			font-size: 0.8rem;
+		}
+
+		.order-time {
+			font-size: 0.75rem;
+		}
+
+		.order-actions {
+			width: 100%;
+		}
+
+		.approve-btn {
+			width: 100%;
+			padding: 10px 15px;
+			text-align: center;
+			font-size: 0.9rem;
+		}
+
+		.status-done {
+			font-size: 0.9rem;
+		}
+
+		.login-card {
+			margin: 60px 15px;
+			padding: 25px;
+		}
+
+		.login-card h1 {
+			font-size: 1.2rem;
+			margin-bottom: 20px;
+		}
+
+		.login-card input {
+			padding: 10px;
+			font-size: 0.9rem;
+		}
+
+		.login-card button {
+			padding: 10px 20px;
+			font-size: 0.9rem;
+		}
+
+		.empty-state {
+			padding: 20px;
+			font-size: 0.9rem;
+		}
+	}
 </style>

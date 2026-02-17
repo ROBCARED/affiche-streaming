@@ -154,15 +154,23 @@
 	/* ===== MOBILE RESPONSIVE ===== */
 	@media (max-width: 768px) {
 		.navbar {
-			padding: 12px 15px;
+			padding: 10px 15px;
+			background: rgba(0, 0, 0, 0.95);
 		}
 
 		.logo a {
-			font-size: 1.1rem;
+			font-size: 0.9rem;
+			letter-spacing: -0.3px;
 		}
 
 		.nav-links {
-			gap: 12px;
+			gap: 8px;
+		}
+
+		/* Hide Netflix/Prime links on mobile — they're on the home page anyway */
+		.nav-links a:nth-child(2),
+		.nav-links a:nth-child(3) {
+			display: none;
 		}
 
 		.nav-links a {
@@ -171,17 +179,30 @@
 
 		.cta-btn {
 			padding: 6px 12px;
-			font-size: 0.75rem !important;
+			font-size: 0.7rem !important;
+		}
+
+		/* Footer */
+		.footer {
+			padding: 25px 15px;
+		}
+
+		.footer-logo {
+			font-size: 1rem;
 		}
 
 		.footer-links {
 			flex-wrap: wrap;
 			justify-content: center;
-			gap: 12px;
+			gap: 10px 15px;
 		}
 
 		.footer-links a {
-			font-size: 0.8rem;
+			font-size: 0.75rem;
+		}
+
+		.footer-copy {
+			font-size: 0.7rem;
 		}
 	}
 </style>
