@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { reviews } from '../_store';
+import { supabase } from '$lib/supabaseClient';
 
 export async function POST({ request }) {
     const { orderId, rating, comment } = await request.json();
@@ -9,19 +9,27 @@ export async function POST({ request }) {
     }
 
     const newReview = {
-        id: `REV-${Date.now().toString().slice(-6)}`,
-        orderId,
+        order_id: orderId,
         rating,
-        comment: comment || '',
-        date: new Date().toISOString(),
-        verified: true // Since coming from completed order page
+        comment: comment || ''
     };
 
-    reviews.push(newReview);
+    const { error } = await supabase.from('reviews').insert(newReview);
+
+    if (error) {
+        console.error('Review insert error:', error);
+        return json({ success: false, error: error.message }, { status: 500 });
+    }
 
     return json({ success: true });
 }
 
 export async function GET() {
+    const { data: reviews, error } = await supabase.from('reviews').select('*').order('created_at', { ascending: false });
+
+    if (error) {
+        return json({ success: false, error: error.message }, { status: 500 });
+    }
+
     return json({ success: true, reviews });
 }

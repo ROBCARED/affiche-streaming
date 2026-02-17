@@ -1,35 +1,52 @@
 import { json } from '@sveltejs/kit';
-import { orders, accounts } from '../../_store';
+import { supabase } from '$lib/supabaseClient';
 
 export async function POST({ request }) {
     const { orderId } = await request.json();
 
-    const orderIndex = orders.findIndex((o) => o.id === orderId);
-    if (orderIndex === -1) {
+    // 1. Get Order
+    const { data: order, error: orderError } = await supabase
+        .from('orders')
+        .select('*')
+        .eq('id', orderId)
+        .single();
+
+    if (orderError || !order) {
         return json({ success: false, error: 'Commande introuvable' }, { status: 404 });
     }
-
-    const order = orders[orderIndex];
 
     if (order.status === 'COMPLETED') {
         return json({ success: false, error: 'Déjà validée' }, { status: 400 });
     }
 
-    // Find available account
-    const account = accounts.find((acc) => acc.type === order.plan && !acc.sold);
+    // 2. Find available account
+    const { data: account, error: accountError } = await supabase
+        .from('accounts')
+        .select('*')
+        .eq('type', order.plan)
+        .eq('sold', false)
+        .limit(1)
+        .single();
 
-    // In a real app we would check if account is null, but for simulation we assume stock.
-    // If no stock, we can't approve.
-    if (!account) {
+    if (accountError || !account) {
         return json({ success: false, error: 'Stock épuisé pour ce service' }, { status: 409 });
     }
 
-    // Update Order
-    orders[orderIndex].status = 'COMPLETED';
-    orders[orderIndex].accountId = account.id;
+    // 3. Update Order directly
+    const { error: updateOrderError } = await supabase
+        .from('orders')
+        .update({
+            status: 'COMPLETED',
+            account_id: account.id
+        })
+        .eq('id', orderId);
 
-    // Mark account as sold (in memory simulation)
-    account.sold = true;
+    if (updateOrderError) {
+        return json({ success: false, error: 'Erreur mise à jour commande' }, { status: 500 });
+    }
+
+    // 4. Mark account as sold
+    await supabase.from('accounts').update({ sold: true }).eq('id', account.id);
 
     return json({ success: true });
 }

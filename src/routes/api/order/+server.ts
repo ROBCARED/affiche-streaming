@@ -1,8 +1,5 @@
-
 import { json } from '@sveltejs/kit';
-import { orders } from '../_store';
-// In a real app with a proper DB, ID generation would be handled by the DB.
-// Here we use timestamp + random for simplicity in simulated env.
+import { supabase } from '$lib/supabaseClient';
 
 export async function POST({ request }) {
     const { plan, paymentMethod, phone } = await request.json();
@@ -14,16 +11,17 @@ export async function POST({ request }) {
     const newOrder = {
         id: `ORD-${Date.now().toString().slice(-6)}`,
         plan,
-        paymentMethod,
-        phone: phone || 'N/A', // Customer phone if provided (optional for now)
-        status: 'PENDING',
-        accountId: null,
-        timestamp: Date.now()
+        payment_method: paymentMethod, // Map to DB column
+        phone: phone || 'N/A',
+        status: 'PENDING'
     };
 
-    // Ideally we push to DB. simulating in-memory push to imported JSON array
-    // Note: in dev mode with Vite, this might reset on reload if not careful, but works for demo session.
-    orders.push(newOrder);
+    const { error } = await supabase.from('orders').insert(newOrder);
+
+    if (error) {
+        console.error('Supabase error:', error);
+        return json({ success: false, error: 'Erreur base de données' }, { status: 500 });
+    }
 
     return json({
         success: true,
