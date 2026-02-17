@@ -9,17 +9,24 @@
 	--glass-border: rgba(255, 255, 255, 0.1);
 }
 
+html,
 body {
 	margin: 0;
 	padding: 0;
+	overflow-x: hidden;
+	width: 100%;
+}
+
+body {
 	background-color: var(--bg-color);
 	color: var(--text-color);
 	font-family: 'Inter', sans-serif;
 	min-height: 100vh;
-	display: flex;
-	justify-content: center;
-	align-items: center;
 	background-image:
 		radial-gradient(circle at 10% 20%, rgba(229, 9, 20, 0.15) 0%, transparent 40%),
 		radial-gradient(circle at 90% 80%, rgba(0, 168, 225, 0.15) 0%, transparent 40%);
+}
+
+* {
+	box-sizing: border-box;
 }

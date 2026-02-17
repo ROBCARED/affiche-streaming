@@ -460,102 +460,153 @@
 
 	/* ===== MOBILE RESPONSIVE ===== */
 	@media (max-width: 768px) {
+		/* Hero - fully contained, readable */
 		.hero {
-			height: 60vh;
-			padding-left: 20px;
-			padding-right: 20px;
+			height: 55vh;
+			padding: 70px 20px 30px 20px;
+			background-position: center top;
+		}
+
+		.hero-overlay {
+			background:
+				linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 100%),
+				linear-gradient(to top, #0a0a0a 10%, transparent 50%);
+		}
+
+		.hero-content {
+			max-width: 100%;
 		}
 
 		.hero h1 {
-			font-size: 2rem;
+			font-size: 1.8rem;
+			line-height: 1.1;
+			margin-bottom: 10px;
 		}
 
 		.hero-desc {
-			font-size: 0.9rem;
+			font-size: 0.85rem;
 			margin-bottom: 15px;
+			line-height: 1.4;
 		}
 
 		.hero-buttons {
 			flex-direction: column;
-			gap: 10px;
+			gap: 8px;
 		}
 
 		.btn-primary,
 		.btn-secondary {
 			padding: 10px 20px;
-			font-size: 0.95rem;
+			font-size: 0.9rem;
 			justify-content: center;
 			width: 100%;
+			border: none;
 		}
 
 		.hero-badge {
-			font-size: 0.7rem;
+			font-size: 0.65rem;
+			padding: 4px 8px;
+			margin-bottom: 10px;
 		}
 
-		/* Content Rows */
+		/* Content Rows - prevent overflow */
 		.row-section {
-			padding: 15px 0 15px 15px;
-			margin-top: -20px;
+			padding: 15px 0 10px 15px;
+			margin-top: -15px;
+			max-width: 100vw;
+			overflow: hidden;
 		}
 
 		.row-section h2 {
-			font-size: 1.2rem;
+			font-size: 1.1rem;
+			margin-bottom: 10px;
+			padding-right: 15px;
 		}
 
 		.row-container {
 			padding-right: 15px;
 			gap: 10px;
+			-webkit-overflow-scrolling: touch;
+			scroll-snap-type: x mandatory;
+			max-width: 100%;
 		}
 
 		.movie-card {
-			min-width: 140px;
-			height: 210px;
+			min-width: 120px;
+			max-width: 120px;
+			height: 180px;
+			border-radius: 6px;
+			scroll-snap-align: start;
+			flex-shrink: 0;
+		}
+
+		.movie-card img {
+			border-radius: 6px;
 		}
 
 		.card-overlay {
-			opacity: 1; /* Always show on mobile (no hover) */
-			font-size: 0.8rem;
+			opacity: 1;
+			font-size: 0.7rem;
+			padding: 6px;
 		}
 
 		.movie-card:hover {
-			transform: none; /* Disable zoom on mobile */
+			transform: none;
+			box-shadow: none;
 		}
 
-		/* Testimonials */
+		/* Testimonials - clean single column */
 		.testimonials-section {
 			padding: 30px 15px;
 		}
 
 		.testimonials-section h2 {
-			font-size: 1.4rem;
+			font-size: 1.3rem;
+			margin-bottom: 20px;
 		}
 
 		.testimonials-grid {
 			grid-template-columns: 1fr;
-			gap: 15px;
+			gap: 12px;
 		}
 
-		/* FAQ */
+		.testimonial-card {
+			padding: 15px;
+		}
+
+		.testimonial-card p {
+			font-size: 0.85rem;
+		}
+
+		.stars {
+			font-size: 0.9rem;
+		}
+
+		.author {
+			font-size: 0.85rem;
+		}
+
+		/* FAQ - single column, no overflow */
 		.faq-section {
 			padding: 30px 15px;
 		}
 
 		.faq-section h2 {
-			font-size: 1.4rem;
+			font-size: 1.3rem;
 			margin-bottom: 20px;
 		}
 
 		.faq-grid {
 			grid-template-columns: 1fr;
-			gap: 20px;
+			gap: 15px;
 		}
 
 		.faq-item h3 {
-			font-size: 1rem;
+			font-size: 0.95rem;
 		}
 
 		.faq-item p {
-			font-size: 0.9rem;
+			font-size: 0.85rem;
 		}
 	}
 </style>
